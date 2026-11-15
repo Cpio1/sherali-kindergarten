@@ -9,7 +9,7 @@ import { AppleArt, Blob, CarrotArt, Cloud, CupArt, Flower, Leaf, PearArt, Star, 
 import { GalleryEmpty, GalleryThumb, ShowMoreButton } from "@/components/shared/GalleryParts";
 import { ArrowRightIcon, FactIconView, FolderIcon, WhatsAppIcon } from "@/components/shared/Icons";
 import { Lightbox } from "@/components/shared/Lightbox";
-import { FramePhoto, HERO_SIZES } from "@/components/shared/Photo";
+import { FramePhoto, HERO_FRAME, HERO_SIZES } from "@/components/shared/Photo";
 import { useGallery } from "@/components/shared/hooks";
 
 /** Общий контейнер мобильной версии: поля 16–20 px, ограничение ширины на планшете. */
@@ -57,7 +57,7 @@ export function MobileHero({ image }: { image: SiteImage | null }) {
           <Sun className="absolute -top-7 -right-5 z-10 w-20" />
           <div aria-hidden="true" className="blob-alt absolute inset-0 translate-x-3 translate-y-3 bg-green" />
           <div className="blob relative aspect-square overflow-hidden bg-mint">
-            <FramePhoto image={image} alt={h.photoAlt} sizes={HERO_SIZES} priority />
+            <FramePhoto image={image} alt={h.photoAlt} sizes={HERO_SIZES} priority {...HERO_FRAME} />
           </div>
           <Flower className="absolute -bottom-4 -left-2 z-10 w-12" />
         </div>
@@ -85,7 +85,7 @@ export function MobileAbout({ image }: { image: SiteImage | null }) {
 
         <div className="relative mt-6" data-reveal>
           <div className="relative aspect-[4/3] overflow-hidden rounded-[32px_32px_32px_96px] bg-white ring-[6px] ring-white">
-            <FramePhoto image={image} alt={a.photoAlt} sizes="(min-width: 640px) 640px, 92vw" variant="garden" />
+            <FramePhoto image={image} alt={a.photoAlt} sizes="(min-width: 640px) 640px, 92vw" variant="garden" position="50% 68%" />
           </div>
           <div className="absolute -bottom-4 right-3 rotate-2 rounded-2xl bg-sun px-3.5 py-2 shadow-md">
             <p className="text-xs font-bold text-ink/80">{a.hoursSticker}</p>

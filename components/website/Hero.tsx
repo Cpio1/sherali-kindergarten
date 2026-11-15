@@ -4,7 +4,7 @@ import { useLanguage } from "@/i18n/LanguageProvider";
 import type { SiteImage } from "@/lib/images";
 import { buttonStyles, WhatsAppLink } from "@/components/shared/Actions";
 import { Cloud, Dots, Flower, Leaf, Star, Sun } from "@/components/shared/Decor";
-import { FramePhoto, HERO_SIZES } from "@/components/shared/Photo";
+import { FramePhoto, HERO_FRAME, HERO_SIZES } from "@/components/shared/Photo";
 import { ArrowRightIcon } from "@/components/shared/Icons";
 
 const chipTones = ["bg-sun text-ink", "bg-mint text-green-dark", "bg-peach-soft text-ink"];
@@ -58,7 +58,7 @@ export function Hero({ image }: { image: SiteImage | null }) {
           <Sun className="absolute -top-10 -right-8 z-10 w-32 animate-spin-slow" />
           <div aria-hidden="true" className="blob-alt absolute inset-0 translate-x-5 translate-y-5 bg-green" />
           <div className="blob relative aspect-[1/1.02] overflow-hidden bg-mint shadow-[0_30px_60px_-30px_rgba(36,60,48,0.5)]">
-            <FramePhoto image={image} alt={h.photoAlt} sizes={HERO_SIZES} priority />
+            <FramePhoto image={image} alt={h.photoAlt} sizes={HERO_SIZES} priority {...HERO_FRAME} />
           </div>
           <Flower className="absolute -bottom-6 left-2 z-10 w-20 animate-float" />
           <Dots className="absolute top-[18%] -left-10 w-16" color="#FFD56A" />

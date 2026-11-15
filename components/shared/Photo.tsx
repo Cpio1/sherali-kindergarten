@@ -33,10 +33,12 @@ type FramePhotoProps = {
   priority?: boolean;
   variant?: "sky" | "garden";
   position?: string;
+  /** Равномерное приближение от точки position: убирает поля по краю кадра, пропорции не меняются. */
+  zoom?: number;
 };
 
 /** Фотография, заполняющая фигурную рамку; без файла — иллюстрация. */
-export function FramePhoto({ image, alt, sizes, priority, variant, position = "50% 35%" }: FramePhotoProps) {
+export function FramePhoto({ image, alt, sizes, priority, variant, position = "50% 35%", zoom }: FramePhotoProps) {
   if (!image) return <PhotoPlaceholder variant={variant} />;
   return (
     <Image
@@ -47,7 +49,7 @@ export function FramePhoto({ image, alt, sizes, priority, variant, position = "5
       priority={priority}
       quality={80}
       className="object-cover"
-      style={{ objectPosition: position }}
+      style={{ objectPosition: position, ...(zoom ? { transform: `scale(${zoom})`, transformOrigin: position } : {}) }}
     />
   );
 }
@@ -57,3 +59,9 @@ export function FramePhoto({ image, alt, sizes, priority, variant, position = "5
  * и браузер загружает главное фото один раз (один и тот же srcset).
  */
 export const HERO_SIZES = "(min-width: 1024px) 520px, (min-width: 640px) 560px, 92vw";
+
+/**
+ * main-page.jpeg шире рамки: фокус слева, чтобы вывеска «Шерали» попала в кадр целиком.
+ * У файла белая кайма слева и снизу: сдвиг и приближение прячут её за край рамки.
+ */
+export const HERO_FRAME = { position: "13% 0%", zoom: 1.02 };
