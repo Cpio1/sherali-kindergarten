@@ -9,7 +9,7 @@ npm run build    # проверка сборки
 ```
 
 Деплой: GitHub Pages через GitHub Actions (`.github/workflows/deploy.yml`) при каждом push в `main`.
-Адрес: https://cpio1.github.io/sherali-kindergarten/ (`basePath` в `next.config.ts`). Локально dev-сервер открывается на http://localhost:3000/sherali-kindergarten/.
+Адрес: https://sherali.edu.kz/ (свой домен, файл `public/CNAME`; сайт отдаётся от корня, `basePath` пустой).
 
 ## Где что менять
 - `config/site.ts` — контакты, часы, `documentsUrl`, ссылки 2ГИС / виджет карты, данные групп.

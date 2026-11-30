@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
-// Сайт публикуется на GitHub Pages по адресу https://cpio1.github.io/sherali-kindergarten/
-const basePath = "/sherali-kindergarten";
+// Сайт публикуется на GitHub Pages со своим доменом https://sherali.edu.kz/ — от корня, без префикса.
+const basePath = "";
 
 const nextConfig: NextConfig = {
   output: "export",
