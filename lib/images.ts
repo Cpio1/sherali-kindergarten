@@ -23,6 +23,8 @@ export type SiteMedia = {
 type ImageFile = SiteImage & { hash: string };
 
 const IMAGES_DIR = path.join(process.cwd(), "public", "images");
+// Префикс GitHub Pages (basePath из next.config.ts): строковые src не получают его автоматически.
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const SUPPORTED = [".avif", ".webp", ".png", ".jpg", ".jpeg"];
 const RESERVED = /^(main-page|main-page2|logo|favicon|icon|og|og-image|apple-touch-icon)$/i;
 const collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
@@ -49,7 +51,7 @@ function readImage(file: string): ImageFile | null {
     // EXIF-ориентации 5–8 означают поворот на 90° при показе.
     const rotated = orientation !== undefined && orientation >= 5 && orientation <= 8;
     return {
-      src: `/images/${encodeURIComponent(file)}`,
+      src: `${BASE_PATH}/images/${encodeURIComponent(file)}`,
       width: rotated ? height : width,
       height: rotated ? width : height,
       hash: createHash("sha1").update(buffer).digest("hex"),
