@@ -110,6 +110,9 @@ export function Lightbox({ images, index, onClose, onStep }: LightboxProps) {
             quality={85}
             className="object-contain"
           />
+          <span aria-hidden="true" className="img-alt text-white">
+            {t.gallery.photoAlt(index + 1)}
+          </span>
         </div>
         {many && (
           <>

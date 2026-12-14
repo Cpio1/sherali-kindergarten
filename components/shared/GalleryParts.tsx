@@ -7,28 +7,33 @@ import type { SiteImage } from "@/lib/images";
 import { ExternalLink } from "./Actions";
 import { Cloud, Flower, Star } from "./Decor";
 import { ChevronIcon, InstagramIcon } from "./Icons";
+import { galleryShapes, shape } from "./Shapes";
 
-/** Миниатюра с единым соотношением сторон 4:3. */
+/**
+ * Миниатюра 4:5 — фото садика в основном вертикальные, так лица и фигуры не обрезаются.
+ * Рамка чередуется по индексу (см. galleryShapes); фото целиком открывается в просмотре.
+ */
 export function GalleryThumb({
   image,
   index,
   sizes,
   onOpen,
-  rounded,
 }: {
   image: SiteImage;
   index: number;
   sizes: string;
   onOpen: (index: number) => void;
-  rounded: string;
 }) {
   const { t } = useLanguage();
+  const frame = galleryShapes[index % galleryShapes.length];
+  const portrait = image.height >= image.width;
   return (
     <button
       type="button"
       onClick={() => onOpen(index)}
       aria-label={t.gallery.open(index + 1)}
-      className={`group relative block aspect-[4/3] w-full overflow-hidden bg-mint ${rounded}`}
+      className={`group relative block aspect-[4/5] w-full overflow-hidden bg-mint ${frame.radius ?? ""}`}
+      style={frame.mask ? shape(frame.mask) : undefined}
     >
       <Image
         src={image.src}
@@ -38,7 +43,21 @@ export function GalleryThumb({
         loading="lazy"
         quality={75}
         className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+        style={{ objectPosition: portrait ? "50% 30%" : "50% 50%" }}
       />
+      <span aria-hidden="true" className="img-alt">
+        {t.gallery.photoAlt(index + 1)}
+      </span>
+      {/* значок увеличения */}
+      <span
+        aria-hidden="true"
+        className="absolute bottom-[14%] left-1/2 grid size-10 -translate-x-1/2 place-items-center rounded-full bg-white/90 text-green opacity-0 shadow-md transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+      >
+        <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="m16 16 4 4M11 8.5v5M8.5 11h5" />
+        </svg>
+      </span>
     </button>
   );
 }

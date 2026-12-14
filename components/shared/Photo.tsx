@@ -41,7 +41,8 @@ type FramePhotoProps = {
 export function FramePhoto({ image, alt, sizes, priority, variant, position = "50% 35%", zoom }: FramePhotoProps) {
   if (!image) return <PhotoPlaceholder variant={variant} />;
   return (
-    <Image
+    <>
+      <Image
       src={image.src}
       alt={alt}
       fill
@@ -50,7 +51,12 @@ export function FramePhoto({ image, alt, sizes, priority, variant, position = "5
       quality={80}
       className="object-cover"
       style={{ objectPosition: position, ...(zoom ? { transform: `scale(${zoom})`, transformOrigin: position } : {}) }}
-    />
+      />
+      {/* описание вместо фото в режиме «Скрыть изображения» */}
+      <span aria-hidden="true" className="img-alt">
+        {alt}
+      </span>
+    </>
   );
 }
 

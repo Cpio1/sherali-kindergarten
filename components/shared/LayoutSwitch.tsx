@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
+import { getA11y, subscribeA11y } from "./a11y-store";
 
 /** Единственная точка переключения: ≥ 1024 px — components/website, меньше — components/mobile-website. */
 export const DESKTOP_QUERY = "(min-width: 64rem)";
@@ -24,10 +25,19 @@ function subscribe(onChange: () => void) {
     onChange();
   };
   mql.addEventListener("change", handler);
-  return () => mql.removeEventListener("change", handler);
+  const unsubscribe = subscribeA11y(handler);
+  return () => {
+    mql.removeEventListener("change", handler);
+    unsubscribe();
+  };
 }
 
-const getSnapshot = (): Snapshot => (window.matchMedia(DESKTOP_QUERY).matches ? "desktop" : "mobile");
+/**
+ * Крупный шрифт (150 / 200 %) включает одноколоночную компоновку — как масштаб браузера:
+ * текст переносится, ничего не обрезается и не уходит за край экрана.
+ */
+const getSnapshot = (): Snapshot =>
+  window.matchMedia(DESKTOP_QUERY).matches && getA11y().font === 100 ? "desktop" : "mobile";
 // Сервер не знает ширину экрана: отдаёт обе компоновки, CSS показывает нужную.
 const getServerSnapshot = (): Snapshot => "both";
 

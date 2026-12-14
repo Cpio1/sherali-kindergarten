@@ -16,7 +16,7 @@ import { Meals } from "./Meals";
 export function Website({ media, year }: { media: SiteMedia; year: number }) {
   const ref = useReveal<HTMLDivElement>();
   return (
-    <div ref={ref} style={{ "--header-h": "72px" } as React.CSSProperties}>
+    <div ref={ref}>
       <Header logo={media.logo} />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero image={media.heroImage} />

@@ -2,7 +2,7 @@
 
 type DecorProps = { className?: string; style?: React.CSSProperties };
 const base = { "aria-hidden": true, focusable: false } as const;
-const cls = (className?: string) => `pointer-events-none select-none ${className ?? ""}`;
+const cls = (className?: string) => `decor pointer-events-none select-none ${className ?? ""}`;
 
 export function Sun({ className, style }: DecorProps) {
   return (
@@ -167,6 +167,113 @@ export function PearArt({ className, style }: DecorProps) {
       <path fill="#B9D86A" d="M30 12c-6 0-8 8-8 14-8 5-12 12-12 20 0 10 9 16 20 16s20-6 20-16c0-8-4-15-12-20 0-6-2-14-8-14Z" />
       <path fill="#FFFFFF" opacity="0.4" d="M18 44c0-5 3-9 7-11-2 4-3 8-3 12Z" />
       <path d="M30 12c0-4 1-7 3-9" stroke="#7A4A2A" strokeWidth="3" strokeLinecap="round" fill="none" />
+    </svg>
+  );
+}
+
+/* ——— Новые детские фигурки: у каждого раздела свои ——— */
+
+export function Rainbow({ className, style }: DecorProps) {
+  return (
+    <svg {...base} viewBox="0 0 120 64" className={cls(className)} style={style}>
+      <g fill="none" strokeLinecap="round" strokeWidth="9">
+        <path d="M8 60a52 52 0 0 1 104 0" stroke="#F4B89F" />
+        <path d="M20 60a40 40 0 0 1 80 0" stroke="#FFD56A" />
+        <path d="M32 60a28 28 0 0 1 56 0" stroke="#8CC58F" />
+      </g>
+      <circle cx="10" cy="58" r="8" fill="#FFFFFF" />
+      <circle cx="110" cy="58" r="8" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+export function Balloon({ className, style, color = "#F4B89F" }: DecorProps & { color?: string }) {
+  return (
+    <svg {...base} viewBox="0 0 40 80" className={cls(className)} style={style}>
+      <path d="M20 46c-2 8 4 12 0 18s2 10 0 14" stroke="#4A5E53" strokeWidth="1.5" fill="none" opacity="0.5" />
+      <ellipse cx="20" cy="22" rx="17" ry="20" fill={color} />
+      <path d="M17 41h6l-3 5Z" fill={color} />
+      <ellipse cx="13" cy="15" rx="4" ry="6" fill="#FFFFFF" opacity="0.45" />
+    </svg>
+  );
+}
+
+export function Heart({ className, style, color = "#F4B89F" }: DecorProps & { color?: string }) {
+  return (
+    <svg {...base} viewBox="0 0 40 36" className={cls(className)} style={style}>
+      <path fill={color} d="M20 34C8 26 2 19 2 11.5 2 6 6 2 11 2c4 0 7 2.5 9 6 2-3.5 5-6 9-6 5 0 9 4 9 9.5C38 19 32 26 20 34Z" />
+    </svg>
+  );
+}
+
+/** Гирлянда флажков — растягивается по ширине. */
+export function Bunting({ className, style }: DecorProps) {
+  const colors = ["#FFD56A", "#F4B89F", "#8CC58F", "#FFFFFF", "#FFD56A", "#F4B89F", "#8CC58F"];
+  return (
+    <svg {...base} viewBox="0 0 280 40" className={cls(className)} style={style}>
+      <path d="M2 4q138 26 276 0" stroke="#2F7653" strokeWidth="1.5" fill="none" opacity="0.45" />
+      {colors.map((c, i) => {
+        const x = 18 + i * 38;
+        const t = x / 280;
+        const y = 4 + 26 * 2 * t * (1 - t);
+        return <path key={i} d={`M${x - 10} ${y - 1}h20l-10 ${16}Z`} fill={c} />;
+      })}
+    </svg>
+  );
+}
+
+export function PaperPlane({ className, style }: DecorProps) {
+  return (
+    <svg {...base} viewBox="0 0 80 48" className={cls(className)} style={style}>
+      <path d="M4 40c10-2 18-8 24-16" stroke="#2F7653" strokeWidth="2" strokeDasharray="3 5" strokeLinecap="round" fill="none" opacity="0.5" />
+      <path d="M30 22 76 4 56 44 48 30Z" fill="#FFFFFF" />
+      <path d="M48 30 76 4 42 28Z" fill="#E7F1DD" />
+    </svg>
+  );
+}
+
+export function Pencil({ className, style }: DecorProps) {
+  return (
+    <svg {...base} viewBox="0 0 80 20" className={cls(className)} style={style}>
+      <rect x="14" y="3" width="56" height="14" rx="3" fill="#FFD56A" />
+      <rect x="62" y="3" width="12" height="14" rx="4" fill="#F4B89F" />
+      <path d="M14 3 2 10l12 7Z" fill="#FDE6DC" />
+      <path d="M2 10l5-3v6Z" fill="#243C30" />
+      <path d="M14 10h48" stroke="#F6BF3A" strokeWidth="2" />
+    </svg>
+  );
+}
+
+/** Кубики с буквами — акцент раздела «Группы». */
+export function Blocks({ className, style }: DecorProps) {
+  return (
+    <svg {...base} viewBox="0 0 90 64" className={cls(className)} style={style}>
+      <g transform="rotate(-8 22 40)">
+        <rect x="4" y="24" width="36" height="36" rx="8" fill="#F4B89F" />
+        <text x="22" y="50" textAnchor="middle" fontSize="20" fontWeight="800" fill="#FFF9EE" fontFamily="sans-serif">Ә</text>
+      </g>
+      <g transform="rotate(6 64 44)">
+        <rect x="46" y="26" width="36" height="36" rx="8" fill="#8CC58F" />
+        <text x="64" y="52" textAnchor="middle" fontSize="20" fontWeight="800" fill="#FFF9EE" fontFamily="sans-serif">Б</text>
+      </g>
+      <g transform="rotate(4 44 18)">
+        <rect x="27" y="0" width="32" height="32" rx="8" fill="#FFD56A" />
+        <text x="43" y="23" textAnchor="middle" fontSize="18" fontWeight="800" fill="#243C30" fontFamily="sans-serif">А</text>
+      </g>
+    </svg>
+  );
+}
+
+/** Волнистый край секции: цвет — цвет соседнего блока. */
+export function WaveEdge({ className, color = "#FFF9EE", flip = false }: { className?: string; color?: string; flip?: boolean }) {
+  return (
+    <svg
+      {...base}
+      viewBox="0 0 1440 48"
+      preserveAspectRatio="none"
+      className={cls(`block w-full ${flip ? "rotate-180" : ""} ${className ?? ""}`)}
+    >
+      <path d="M0 0h1440v18c-120 26-240 30-360 12S840 0 720 16 480 44 360 30 120 6 0 22Z" fill={color} />
     </svg>
   );
 }

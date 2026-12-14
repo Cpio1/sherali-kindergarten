@@ -18,7 +18,7 @@ import {
 export function MobileWebsite({ media, year }: { media: SiteMedia; year: number }) {
   const ref = useReveal<HTMLDivElement>();
   return (
-    <div ref={ref} style={{ "--header-h": "64px" } as React.CSSProperties}>
+    <div ref={ref}>
       <MobileHeader logo={media.logo} />
       <main id="main" tabIndex={-1} className="outline-none">
         <MobileHero image={media.heroImage} />

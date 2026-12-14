@@ -47,7 +47,7 @@ export function LanguageSwitch({ compact = false }: { compact?: boolean }) {
             aria-pressed={active}
             onClick={() => setLang(code)}
             className={`rounded-full font-bold tracking-wide transition-colors ${
-              compact ? "min-h-11 min-w-12 px-2 text-[13px]" : "min-h-9 min-w-12 px-3 text-sm"
+              compact ? "min-h-11 min-w-11 px-2 text-[0.8125rem]" : "min-h-9 min-w-12 px-3 text-sm"
             } ${active ? "bg-green text-white shadow-sm" : "text-ink hover:bg-white"}`}
           >
             {label}
@@ -63,7 +63,7 @@ export function SkipLink() {
   return (
     <a
       href="#main"
-      className="fixed top-2 left-2 z-[100] -translate-y-24 rounded-xl bg-green px-4 py-3 font-semibold text-white transition-transform focus:translate-y-0"
+      className="fixed top-2 left-2 z-[100] -translate-y-[calc(100%+24px)] rounded-xl bg-green px-4 py-3 font-semibold text-white transition-transform focus:translate-y-0"
     >
       {t.skipLink}
     </a>

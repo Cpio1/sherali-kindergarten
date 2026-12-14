@@ -41,6 +41,8 @@ export const site = {
 /** Якоря разделов — одинаковые в компьютерной и мобильной версиях. */
 export const sectionIds = ["home", "about", "groups", "meals", "gallery", "documents", "contacts"] as const;
 export type SectionId = (typeof sectionIds)[number];
+/** Пункты меню: «Басты бет» не нужен — на главный экран ведёт логотип. */
+export const navIds = sectionIds.filter((id) => id !== "home");
 
 export type Localized = { kk: string; ru: string };
 

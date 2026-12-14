@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Noto_Sans } from "next/font/google";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
+import { a11yBootScript } from "@/components/shared/a11y-boot";
 import "./globals.css";
 
 // cyrillic-ext содержит казахские буквы ә ғ қ ң ө ұ ү һ і.
@@ -59,6 +60,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="kk" className={noto.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionScript }} />
+        {/* выбранные посетителем настройки для слабовидящих — до первой отрисовки */}
+        <script dangerouslySetInnerHTML={{ __html: a11yBootScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>
