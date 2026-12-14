@@ -275,7 +275,6 @@ export function MobileDocuments() {
               <p className="text-[15px] leading-snug text-ink-soft">{d.text}</p>
             </div>
           </div>
-          {!site.documentsUrl && <p className="mt-4 font-semibold text-green-dark">{d.soon}</p>}
           <DocumentsButton className="mt-4 w-full" />
         </div>
       </div>

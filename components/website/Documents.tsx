@@ -1,6 +1,5 @@
 "use client";
 
-import { site } from "@/config/site";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { DocumentsButton } from "@/components/shared/Actions";
 import { Star } from "@/components/shared/Decor";
@@ -23,7 +22,6 @@ export function Documents() {
         <div className="flex-1">
           <h2 className="text-[28px] leading-tight font-extrabold text-ink">{d.title}</h2>
           <p className="mt-1 text-lg text-ink-soft">{d.text}</p>
-          {!site.documentsUrl && <p className="mt-1 font-semibold text-green-dark">{d.soon}</p>}
         </div>
         <DocumentsButton className="shrink-0" />
       </div>

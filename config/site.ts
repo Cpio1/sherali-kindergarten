@@ -18,10 +18,9 @@ export const site = {
 
   /**
    * Ссылка на папку с документами (Google Drive, Яндекс Диск и т. п.).
-   * Пока `null` — кнопка неактивна и подписана «Скоро / Жақында».
-   * Вставьте URL строкой — кнопка станет активной и будет открываться в новой вкладке.
+   * Открывается в новой вкладке. Если указать `null`, кнопка станет неактивной («Скоро / Жақында»).
    */
-  documentsUrl: null as string | null,
+  documentsUrl: "https://drive.google.com/drive/folders/1I8zPLxrm6WMPbFfBqRxKTQTrnGGVxhkN?usp=sharing" as string | null,
 
   map: {
     /** Поиск адреса в 2ГИС (используется, пока нет точной карточки организации). */
